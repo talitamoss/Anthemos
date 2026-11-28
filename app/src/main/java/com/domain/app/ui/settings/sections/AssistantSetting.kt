@@ -41,7 +41,7 @@ fun AssistantSetting() {
         icon = Icons.Default.PowerSettingsNew,
         title = "Hold power to listen",
         subtitle = if (chosen) {
-            "On. Hold the power button to start Speak. If it opens the power menu, set the power button to Digital assistant in the phone's settings."
+            "On. Hold the power button to start Speak. If it opens the power menu, set the power button to Digital assistant in the phone's settings; some phones (GrapheneOS) have no such setting, so use the Listen tile in Quick Settings."
         } else {
             "Choose Anthemos as the Digital assistant app, then hold the power button to start Speak. Or add the Listen tile to Quick Settings."
         },
