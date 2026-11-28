@@ -9,6 +9,7 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,18 +19,23 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Notes
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -49,10 +55,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.domain.app.media.Saved
+import com.domain.app.media.Transcribe
 import com.domain.app.voice.WakeService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -65,7 +73,8 @@ import java.time.format.DateTimeFormatter
 
 /**
  * Record (docs/anthemos-2.md, "Record and Sketch"): one big button to record
- * sound as an audio file, and what you've recorded below it, to play or delete.
+ * sound as an audio file, and what you've recorded below it, to play, name
+ * (tap its name) or write out (its transcript).
  */
 @Composable
 fun RecordPage(onClose: () -> Unit) {
@@ -80,7 +89,10 @@ fun RecordPage(onClose: () -> Unit) {
     var elapsed by remember { mutableLongStateOf(0L) }
     var player by remember { mutableStateOf<MediaPlayer?>(null) }
     var playing by remember { mutableStateOf<File?>(null) }
-    var deleting by remember { mutableStateOf<File?>(null) }
+    var naming by remember { mutableStateOf<File?>(null) }
+    var name by remember { mutableStateOf("") }
+    var transcribing by remember { mutableStateOf<File?>(null) }
+    var transcript by remember { mutableStateOf<Pair<File, String>?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
     val recording = recorder != null
 
@@ -192,10 +204,42 @@ fun RecordPage(onClose: () -> Unit) {
                 LazyColumn(Modifier.fillMaxWidth().weight(1f)) {
                     items(files, key = { it.name }) { f ->
                         val seconds = remember(f) { duration(f) }
+                        val named = remember(f, tick) { saved.note(f, NAME) }
+                        val date = WHEN.format(Instant.ofEpochMilli(f.lastModified()).atZone(ZoneId.systemDefault()))
                         Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f)) {
-                                Text(WHEN.format(Instant.ofEpochMilli(f.lastModified()).atZone(ZoneId.systemDefault())), style = MaterialTheme.typography.bodyLarge)
-                                Text(length(seconds), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Column(
+                                Modifier.weight(1f).clickable(onClickLabel = "Rename") {
+                                    name = named.orEmpty()
+                                    naming = f
+                                }
+                            ) {
+                                Text(named ?: date, style = MaterialTheme.typography.bodyLarge)
+                                Text(
+                                    if (named != null) "$date · ${length(seconds)}" else length(seconds),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            if (transcribing == f) {
+                                CircularProgressIndicator(Modifier.padding(12.dp).size(24.dp), strokeWidth = 2.dp)
+                            } else {
+                                IconButton(enabled = !recording && transcribing == null, onClick = {
+                                    saved.note(f, TRANSCRIPT)?.let { transcript = f to it; return@IconButton }
+                                    transcribing = f
+                                    scope.launch {
+                                        val result = runCatching { withContext(Dispatchers.IO) { Transcribe.words(context, f) } }
+                                        transcribing = null
+                                        result.onSuccess { words ->
+                                            if (words.isNotBlank()) {
+                                                saved.setNote(f, TRANSCRIPT, words)
+                                                sync()
+                                            }
+                                            transcript = f to words
+                                        }.onFailure { message = "Couldn't write it out: ${it.message ?: "try again"}" }
+                                    }
+                                }) {
+                                    Icon(Icons.Outlined.Notes, contentDescription = "Transcript", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
                             }
                             IconButton(enabled = !recording, onClick = {
                                 if (playing == f) stopPlaying() else {
@@ -211,36 +255,56 @@ fun RecordPage(onClose: () -> Unit) {
                             }) {
                                 Icon(if (playing == f) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = if (playing == f) "Stop" else "Play")
                             }
-                            IconButton(enabled = !recording, onClick = { deleting = f }) {
-                                Icon(Icons.Outlined.Delete, contentDescription = "Delete", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
                         }
                     }
                 }
             }
         }
 
-        deleting?.let { f ->
+        naming?.let { f ->
             AlertDialog(
-                onDismissRequest = { deleting = null },
-                text = { Text("Delete this recording, from the phone and your pod?") },
+                onDismissRequest = { naming = null },
+                title = { Text("Name this recording") },
+                text = {
+                    OutlinedTextField(
+                        value = name,
+                        onValueChange = { name = it },
+                        singleLine = true,
+                        placeholder = { Text("Left blank, it shows the date") },
+                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
+                    )
+                },
                 confirmButton = {
                     TextButton(onClick = {
-                        if (playing == f) stopPlaying()
-                        deleting = null
-                        scope.launch {
-                            val result = runCatching { withContext(Dispatchers.IO) { saved.delete(f) } }
-                            result.onFailure { message = "Couldn't delete it from the pod: ${it.message ?: "try again"}" }
-                            tick++
-                        }
-                    }) { Text("Delete") }
+                        saved.setNote(f, NAME, name)
+                        naming = null
+                        tick++
+                        sync()
+                    }) { Text("Save") }
                 },
-                dismissButton = { TextButton(onClick = { deleting = null }) { Text("Keep") } }
+                dismissButton = { TextButton(onClick = { naming = null }) { Text("Cancel") } }
+            )
+        }
+
+        transcript?.let { (f, words) ->
+            AlertDialog(
+                onDismissRequest = { transcript = null },
+                title = { Text(saved.note(f, NAME) ?: "Transcript") },
+                text = {
+                    Text(
+                        words.ifBlank { "No one could be heard speaking in this recording." },
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.verticalScroll(rememberScrollState())
+                    )
+                },
+                confirmButton = { TextButton(onClick = { transcript = null }) { Text("Close") } }
             )
         }
     }
 }
 
+private const val NAME = "name"
+private const val TRANSCRIPT = "transcript"
 private val WHEN = DateTimeFormatter.ofPattern("EEE d MMM, HH:mm")
 
 /** Milliseconds as m:ss. */

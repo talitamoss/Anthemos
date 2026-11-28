@@ -25,10 +25,20 @@ class Saved(private val context: Context, private val kind: String, private val 
 
     fun save(bytes: ByteArray): File = newFile().apply { writeBytes(bytes) }
 
+    /** Text kept beside one, by [what] ("name", "transcript"); null if there's none. */
+    fun note(file: File, what: String): String? = beside(file, what).takeIf { it.exists() }?.readText()
+
+    /** Keeps [text] beside one (blank removes it), and sends it at the next [sync]. */
+    fun setNote(file: File, what: String, text: String) {
+        val note = beside(file, what)
+        if (text.isBlank()) note.delete() else note.writeText(text.trim())
+        prefs.edit().putStringSet(SENT, sent() - note.name).apply()
+    }
+
     /** Seals into the pod any not there yet; does nothing without a pod. Network: call off the main thread. */
     fun sync() {
         val (client, seal) = PodSync(context).open() ?: return
-        for (file in list().filter { it.name !in sent() }) {
+        for (file in dir.listFiles().orEmpty().filter { it.isFile && it.name !in sent() }) {
             client.put(podPath(seal.name("$kind:${file.name}")), seal.seal(file.readBytes()))
             prefs.edit().putStringSet(SENT, sent() + file.name).apply()
         }
@@ -43,6 +53,7 @@ class Saved(private val context: Context, private val kind: String, private val 
         file.delete()
     }
 
+    private fun beside(file: File, what: String) = File(dir, "${file.nameWithoutExtension}.$what.txt")
     private fun sent() = prefs.getStringSet(SENT, emptySet())!!
     private fun podPath(name: String) = "anthemos/$kind/v1/$name"
 

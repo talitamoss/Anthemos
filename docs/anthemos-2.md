@@ -214,9 +214,9 @@ Since 2.48 the page is two, side by side (Tal, 2026-11-26: a simple listening bu
 
 ## Record and Sketch
 
-Since 2.48, the two buttons under the mic. **Record** makes an audio file (AAC in .m4a) with one big button, and lists what you've recorded to play or delete. **Sketch** is a pad to scribble on with a finger, with Undo, Clear and Save; it saves a PNG on the page's colours, and a strip of past sketches opens one to look at or delete. Leaving with an unsaved sketch asks first.
+Since 2.48, the two buttons under the mic. **Record** makes an audio file (AAC in .m4a) with one big button, and lists what you've recorded to play. Since 2.50 (Tal, 2026-11-28) tapping a recording's name renames it (left blank, it shows the date), its transcript button writes out what was said, heard on the phone by the same Vosk model as Speak (`media/Transcribe.kt`; the small English model, so expect rough edges) and kept to open again, and recordings have no delete. **Sketch** is a pad to scribble on with a finger, with Undo, Clear and Save; it saves a PNG on the page's colours, and a strip of past sketches opens one to look at or delete. Leaving with an unsaved sketch asks first.
 
-Both are saved on the phone straight away, in Anthemos's own files (`recordings/`, `sketches/`), and a sealed copy goes to the pod when one is linked (`anthemos/recordings/v1/`, `anthemos/sketches/v1/`); any that didn't make it go the next time the page opens (`media/Saved.kt`). Deleting removes both copies.
+Both are saved on the phone straight away, in Anthemos's own files (`recordings/`, `sketches/`), and a sealed copy goes to the pod when one is linked (`anthemos/recordings/v1/`, `anthemos/sketches/v1/`); any that didn't make it go the next time the page opens (`media/Saved.kt`). A recording's name and transcript are small text files beside it (`<file>.name.txt`, `<file>.transcript.txt`), sealed to the pod the same way and sent again when they change. Deleting a sketch removes both copies.
 
 ## Pod
 
@@ -409,6 +409,8 @@ needs nothing: music, the Clock, the weather.
 **2.48:** Home is the mic in the middle with Record and Sketch below it; swipe for the dashboard (above, One page, and Record and Sketch).
 
 **2.49:** Hold the power button to listen, once Anthemos is chosen as the digital assistant; and a Listen tile for Quick Settings (above, Opened to listen).
+
+**2.50:** Rename a recording by tapping its name; write out what was said in it; no delete for recordings (above, Record and Sketch).
 
 **2.33:** Your pod: everything copied to it every hour, sealed on the phone first, with a recovery code to keep (above, Pod).
 
