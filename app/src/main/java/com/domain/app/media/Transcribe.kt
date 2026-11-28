@@ -10,7 +10,7 @@ import org.vosk.Recognizer
 import java.io.File
 
 /**
- * The words spoken in a recording (docs/anthemos-2.md, "Record and Sketch"),
+ * The words spoken in a recording (docs/anthemos.md, "Record and Sketch"),
  * heard on the phone by the same Vosk model as Speak; nothing leaves it.
  */
 object Transcribe {

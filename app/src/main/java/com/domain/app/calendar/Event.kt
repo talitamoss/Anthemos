@@ -5,7 +5,7 @@ import com.domain.app.core.data.DataPoint
 import java.time.Instant
 
 /**
- * Something in the diary (docs/anthemos-2.md, "Calendar"). Kept in
+ * Something in the diary (docs/anthemos.md, "Calendar"). Kept in
  * Anthemos's own encrypted store, not Android's shared calendar, which is
  * unencrypted and which Proton Calendar doesn't use anyway. Each event can be
  * handed to Proton with one tap.

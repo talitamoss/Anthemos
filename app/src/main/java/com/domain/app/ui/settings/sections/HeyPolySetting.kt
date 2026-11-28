@@ -20,7 +20,7 @@ import com.domain.app.voice.WakeService
 
 /**
  * The Hey Poly switch: listening for one phrase, all the time
- * (docs/anthemos-2.md, "Hey Poly"). Turning it on asks for the microphone,
+ * (docs/anthemos.md, "Hey Poly"). Turning it on asks for the microphone,
  * then for "Display over other apps", which lets it open Speak when it hears you.
  */
 @Composable

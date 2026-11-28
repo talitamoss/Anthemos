@@ -20,7 +20,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * A Solid pod, reached with a client credential made on the pod's own
- * account page (docs/anthemos-2.md, "Pod"): an id and a secret, swapped
+ * account page (docs/anthemos.md, "Pod"): an id and a secret, swapped
  * for a short-lived token bound to this session's [Dpop] key. Paths are
  * relative to the pod's address. Plain JVM, so it is tested against a
  * real pod server.

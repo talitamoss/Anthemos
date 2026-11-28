@@ -10,7 +10,7 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 /**
- * What's coming, at the top of the page (docs/anthemos-2.md, "Coming up"):
+ * What's coming, at the top of the page (docs/anthemos.md, "Coming up"):
  * the weather where you are, and your next events, Anthemos's own and the
  * linked calendar's.
  */

@@ -27,7 +27,7 @@ import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 /**
- * Anthemos's link to Kronk (docs/anthemos-2.md, "Kronk"; Kronk's
+ * Anthemos's link to Kronk (docs/anthemos.md, "Kronk"; Kronk's
  * docs/spaces/map.md, Live location).
  *
  * Signs in with Kronk like any app (OAuth), then links this phone: it makes

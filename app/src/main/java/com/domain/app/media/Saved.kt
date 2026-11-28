@@ -8,7 +8,7 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
 /**
- * Recordings and sketches (docs/anthemos-2.md, "Record and Sketch"): each is
+ * Recordings and sketches (docs/anthemos.md, "Record and Sketch"): each is
  * saved on the phone straight away, in Anthemos's own files, and a sealed
  * copy goes to the pod when one is linked. Any that didn't reach the pod go
  * the next time [sync] runs.

@@ -8,7 +8,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 
 /**
- * Reflections (docs/anthemos-2.md, "Reflections"): what you've recorded,
+ * Reflections (docs/anthemos.md, "Reflections"): what you've recorded,
  * looked at, on the one page under what you've just said. Each [Lens] reads
  * the record and gives back one reflection, or nothing when there is
  * nothing to show, so the page only holds what you've actually recorded.

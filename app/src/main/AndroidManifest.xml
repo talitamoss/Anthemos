@@ -11,13 +11,13 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <!-- The trail and live sharing (docs/anthemos-2.md, "Places"): plain GPS
+    <!-- The trail and live sharing (docs/anthemos.md, "Places"): plain GPS
          and network location, followed by a foreground service. -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
-    <!-- Hey Poly (docs/anthemos-2.md): listening for one phrase, and opening
+    <!-- Hey Poly (docs/anthemos.md): listening for one phrase, and opening
          Speak from the background when it's heard. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />

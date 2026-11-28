@@ -9,7 +9,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * Home: the house, through Home Assistant's own Assist (docs/anthemos-2.md,
+ * Home: the house, through Home Assistant's own Assist (docs/anthemos.md,
  * "Home"). Anthemos only decides the words are for the house; Assist knows
  * the devices and rooms, does it, and says what it did. Nothing is asked first.
  */

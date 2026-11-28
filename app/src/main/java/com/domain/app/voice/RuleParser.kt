@@ -6,7 +6,7 @@ import java.time.LocalTime
 import java.time.ZonedDateTime
 
 /**
- * Works out what a sentence asks for, by rules (docs/anthemos-2.md, "Mind").
+ * Works out what a sentence asks for, by rules (docs/anthemos.md, "Mind").
  * Which commands there are, and the order they're tried in, is [Commands];
  * this holds the reading shared by several of them. Whatever is kept keeps
  * its exact words; [RuleReader] finds the items in it.

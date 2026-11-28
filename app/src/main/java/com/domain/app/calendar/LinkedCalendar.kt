@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * A calendar read through its share link: Proton's "Share with anyone"
- * (docs/anthemos-2.md, "Calendar"). Read only; adding still goes through
+ * (docs/anthemos.md, "Calendar"). Read only; adding still goes through
  * Proton's own screen. The link is kept encrypted, since anyone with it
  * can read the calendar; the last copy is kept so answers work offline.
  */

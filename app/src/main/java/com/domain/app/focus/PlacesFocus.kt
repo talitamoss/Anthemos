@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import java.time.ZoneId
 
-/** Places: where you are and have been, kept on the phone (docs/anthemos-2.md, "Places"). */
+/** Places: where you are and have been, kept on the phone (docs/anthemos.md, "Places"). */
 object PlacesFocus {
 
     fun focus() = Focus(

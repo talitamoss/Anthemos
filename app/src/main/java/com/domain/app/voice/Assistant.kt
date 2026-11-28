@@ -13,7 +13,7 @@ import android.speech.SpeechRecognizer
 import com.domain.app.MainActivity
 
 /**
- * Anthemos as the phone's digital assistant (docs/anthemos-2.md, "Opened to
+ * Anthemos as the phone's digital assistant (docs/anthemos.md, "Opened to
  * listen"). Chosen under Default apps, it is what holding the power button
  * (or the assist gesture) opens: Speak, listening, over the lock screen if
  * need be. Nothing is shown of its own; each session opens Speak and goes.

@@ -16,7 +16,7 @@ import com.domain.app.voice.command
 
 /**
  * Music: whichever app plays it on the phone, through the phone's own
- * media controls; nothing to sign in to (docs/anthemos-2.md, "Music").
+ * media controls; nothing to sign in to (docs/anthemos.md, "Music").
  */
 object MediaFocus {
 

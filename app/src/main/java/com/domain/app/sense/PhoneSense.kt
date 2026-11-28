@@ -24,7 +24,7 @@ data class SleepGuess(val bed: Instant, val up: Instant) {
 }
 
 /**
- * What the phone already knows, read only with permission (docs/anthemos-2.md,
+ * What the phone already knows, read only with permission (docs/anthemos.md,
  * "What the phone already knows"). Screen time and estimated sleep come from
  * Android's usage access, which the person turns on in Settings. Nothing
  * here leaves the phone.

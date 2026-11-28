@@ -15,7 +15,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * The house's Home Assistant, reached at home or over the VPN
- * (docs/anthemos-2.md, "Home"). What's said is handed to its own Assist,
+ * (docs/anthemos.md, "Home"). What's said is handed to its own Assist,
  * which knows the devices and rooms, and its answer is said back. The
  * address and long-lived token are kept encrypted.
  */

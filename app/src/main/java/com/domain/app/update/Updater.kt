@@ -41,7 +41,7 @@ sealed class UpdateState {
 
 /**
  * Updates Anthemos from the builds CI publishes to anthemos.org: reads
- * anthemos2-latest.json, and if its build is newer, downloads the APK,
+ * anthemos-latest.json, and if its build is newer, downloads the APK,
  * checks its hash and hands it to Android's package installer.
  */
 object Updater {

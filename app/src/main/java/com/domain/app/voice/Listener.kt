@@ -12,7 +12,7 @@ import org.vosk.android.SpeechService
 import java.util.concurrent.Executors
 
 /**
- * Ears: speech to text, always on the phone (docs/anthemos-2.md).
+ * Ears: speech to text, always on the phone (docs/anthemos.md).
  *
  * Uses Vosk with a small English model shipped inside the app, so it works
  * without Google's speech service (GrapheneOS has none) and nothing leaves

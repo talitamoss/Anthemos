@@ -89,7 +89,7 @@ data class VoiceUiState(
 )
 
 /**
- * Speak's voice loop (docs/anthemos-2.md): listen, find which command was
+ * Speak's voice loop (docs/anthemos.md): listen, find which command was
  * said (`voice/Commands.kt`), and let its focus (`focus/`) handle it. This
  * holds only what every focus shares: listening, replies, questions waiting
  * for an answer, and prompts.

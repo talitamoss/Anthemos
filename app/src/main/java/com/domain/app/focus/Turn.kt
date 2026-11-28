@@ -16,7 +16,7 @@ import com.domain.app.voice.RuleParser
 import com.domain.app.voice.RuleReader
 
 /**
- * What a focus can do while handling one thing said (docs/anthemos-2.md,
+ * What a focus can do while handling one thing said (docs/anthemos.md,
  * "Commands"). Speak (`ui/voice/VoiceViewModel.kt`) provides it: listening,
  * showing and saying replies, and the pieces every focus shares. Each focus
  * keeps its own handling beside its commands.

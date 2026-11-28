@@ -66,7 +66,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 /**
- * Your pod (docs/anthemos-2.md, "Your pod"): what is on it, read from the
+ * Your pod (docs/anthemos.md, "Your pod"): what is on it, read from the
  * pod itself. One tile for each kind of thing; tap one to see what's in it.
  * It only shows; nothing here changes the pod.
  */

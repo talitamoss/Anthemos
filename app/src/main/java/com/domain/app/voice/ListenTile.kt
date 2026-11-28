@@ -7,7 +7,7 @@ import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 
 /**
- * The Listen tile in Quick Settings (docs/anthemos-2.md, "Opened to listen"):
+ * The Listen tile in Quick Settings (docs/anthemos.md, "Opened to listen"):
  * one tap from the shade, the lock screen's too, opens Speak listening.
  */
 class ListenTile : TileService() {

@@ -48,7 +48,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Everything Anthemos connects to, in one place (docs/anthemos-2.md,
+ * Everything Anthemos connects to, in one place (docs/anthemos.md,
  * "Connections"): each says whether it's connected, and a tap connects,
  * disconnects or opens the phone's setting. What needs nothing (music,
  * the Clock, the weather) says so.

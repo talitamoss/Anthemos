@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import java.time.ZonedDateTime
 
-/** Questions: about what was kept (docs/anthemos-2.md, "Where it stands", alpha 3). */
+/** Questions: about what was kept (docs/anthemos.md, "Where it stands", alpha 3). */
 object QuestionsFocus {
     fun focus() = Focus(
         "questions", "Questions about what was kept", listOf(
@@ -45,7 +45,7 @@ object QuestionsFocus {
                 if (prompt != null) return@command keep(parser.record(request.transcript))
                 // The house may know ("is anyone home?").
                 if (tryHome(request.transcript)) return@command
-                // The members' AI, for anyone with a pod here (docs/anthemos-2.md, "Members AI").
+                // The members' AI, for anyone with a pod here (docs/anthemos.md, "Members AI").
                 if (MembersAi.canAsk(context)) {
                     show { it.copy(reply = "Asking…") }
                     val answer = runCatching {

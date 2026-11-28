@@ -97,7 +97,7 @@ class LocationState(context: Context) {
 
 /**
  * Follows the phone's location while the trail is on or a live share runs
- * (docs/anthemos-2.md, "Places"). A foreground service, so Android shows
+ * (docs/anthemos.md, "Places"). A foreground service, so Android shows
  * that it is running and it keeps going with the screen off.
  *
  * The trail keeps readings in the encrypted store and turns time spent in

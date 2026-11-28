@@ -2,7 +2,7 @@
 package com.domain.app.voice
 
 /**
- * What a spoken sentence asks for (docs/anthemos-2.md, "What it does").
+ * What a spoken sentence asks for (docs/anthemos.md, "What it does").
  *
  * Entries save straight away and can be undone. Actions leave the phone, so
  * they are confirmed first. Questions are answered from the entries.
@@ -75,7 +75,7 @@ sealed class VoiceRequest {
         val change: Change
     ) : VoiceRequest()
 
-    /** Places, the trail, and sharing where you are (docs/anthemos-2.md, "Places"). */
+    /** Places, the trail, and sharing where you are (docs/anthemos.md, "Places"). */
     data class Where(
         override val transcript: String,
         val ask: com.domain.app.place.Whereabouts

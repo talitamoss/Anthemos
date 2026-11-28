@@ -5,7 +5,7 @@ import com.domain.app.core.data.DataPoint
 import java.time.Instant
 
 /**
- * One thing said, kept as said (docs/anthemos-2.md, "Words first").
+ * One thing said, kept as said (docs/anthemos.md, "Words first").
  *
  * The words are the record. The [items] are a reading of them: what a
  * reader found in the words, with open labels rather than fixed kinds. A
@@ -79,7 +79,7 @@ data class Item(
     val said: String? = null,
     /** Money spent, in dollars. */
     val amount: Double? = null,
-    /** What else was said or asked for (docs/anthemos-2.md, "A day in detail"): "who", "about", "score", "dose". */
+    /** What else was said or asked for (docs/anthemos.md, "A day in detail"): "who", "about", "score", "dose". */
     val details: Map<String, String> = emptyMap()
 ) {
     fun toMap(): Map<String, Any> = buildMap {

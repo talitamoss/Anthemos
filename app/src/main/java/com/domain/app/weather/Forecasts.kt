@@ -12,7 +12,7 @@ import kotlin.math.roundToInt
 
 /**
  * Forecasts from Open-Meteo: free, no account, nothing kept about who asks
- * (docs/anthemos-2.md, "Weather"). The phone's position is sent rounded to
+ * (docs/anthemos.md, "Weather"). The phone's position is sent rounded to
  * about a kilometre; a place said by name is looked up first.
  */
 class Forecasts {

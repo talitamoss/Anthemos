@@ -44,7 +44,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 /**
- * Your pod (docs/anthemos-2.md, "Pod"): connect with a credential made on
+ * Your pod (docs/anthemos.md, "Pod"): connect with a credential made on
  * the pod's account page, see what's on it, keep the recovery code, sync
  * now, disconnect.
  */

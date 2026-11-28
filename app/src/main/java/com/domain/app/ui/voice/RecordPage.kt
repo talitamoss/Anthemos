@@ -72,7 +72,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 /**
- * Record (docs/anthemos-2.md, "Record and Sketch"): one big button to record
+ * Record (docs/anthemos.md, "Record and Sketch"): one big button to record
  * sound as an audio file, and what you've recorded below it, to play, name
  * (tap its name) or write out (its transcript).
  */

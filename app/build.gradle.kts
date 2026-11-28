@@ -13,7 +13,7 @@ android {
 
     defaultConfig {
         // Anthemos 2.0 installs beside 1.x, so it never touches 1.x data.
-        applicationId = "com.anthemos.app.two"
+        applicationId = "com.anthemos.app"
         minSdk = 24
         targetSdk = 34
         // CI numbers each build so the in-app updater can tell newer from older.

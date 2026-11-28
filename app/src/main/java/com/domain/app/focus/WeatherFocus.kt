@@ -13,7 +13,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
 
-/** Weather: Open-Meteo's forecast, here or for a place said (docs/anthemos-2.md, "Weather"). */
+/** Weather: Open-Meteo's forecast, here or for a place said (docs/anthemos.md, "Weather"). */
 object WeatherFocus {
 
     private val forecasts = Forecasts()

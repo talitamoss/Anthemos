@@ -24,7 +24,7 @@ import java.time.Instant
 
 /**
  * Everything in the encrypted store, copied to your pod, sealed on the
- * phone first (docs/anthemos-2.md, "Pod"). One file per item under
+ * phone first (docs/anthemos.md, "Pod"). One file per item under
  * `anthemos/v1/`, named by [Seal.name]. Sending is one way: what's new
  * or changed goes up, what was deleted here is deleted there. The other
  * way only at connecting, to bring a pod's copy onto a new phone with

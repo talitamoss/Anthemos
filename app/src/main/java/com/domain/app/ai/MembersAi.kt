@@ -19,7 +19,7 @@ import java.time.format.DateTimeFormatter
 import java.util.concurrent.TimeUnit
 
 /**
- * The members' AI at ai.anthemos.org (docs/anthemos-2.md, "Members AI"):
+ * The members' AI at ai.anthemos.org (docs/anthemos.md, "Members AI"):
  * one model shared by everyone with a pod there, which keeps nothing.
  * Membership is proven with the pod's own sign-in, which the AI can check
  * but not use. Only the question and today's date are sent.

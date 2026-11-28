@@ -26,7 +26,7 @@ data class DayForecast(
 data class Forecast(val place: String?, val nowTemp: Double?, val nowFeels: Double?, val nowCode: Int?, val days: List<DayForecast>)
 
 /**
- * Weather, said and answered (docs/anthemos-2.md, "Weather"). The forecast
+ * Weather, said and answered (docs/anthemos.md, "Weather"). The forecast
  * is Open-Meteo's ([Forecasts]); this reads the question and words the answer.
  */
 object Weather {

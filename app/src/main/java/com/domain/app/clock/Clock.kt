@@ -8,7 +8,7 @@ import java.time.LocalTime
 import java.time.ZonedDateTime
 
 /**
- * Timers and alarms, said (docs/anthemos-2.md, "Phone"). They're set in the
+ * Timers and alarms, said (docs/anthemos.md, "Phone"). They're set in the
  * phone's own Clock app, so they ring as usual with Anthemos closed.
  */
 sealed class Clock {

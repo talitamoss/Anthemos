@@ -48,7 +48,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 /**
- * Phone backup (docs/anthemos-2.md, "Phone backup"): contacts, texts and
+ * Phone backup (docs/anthemos.md, "Phone backup"): contacts, texts and
  * calls kept on the pod daily, and put back on this phone when asked.
  */
 @Composable

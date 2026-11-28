@@ -13,7 +13,7 @@ import java.util.Locale
 
 /**
  * Clock: timers and alarms, set in the phone's own Clock app so they ring
- * as usual with Anthemos closed (docs/anthemos-2.md, "Phone").
+ * as usual with Anthemos closed (docs/anthemos.md, "Phone").
  */
 object ClockFocus {
 

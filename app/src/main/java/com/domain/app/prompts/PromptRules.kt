@@ -34,7 +34,7 @@ interface PromptHistory {
 }
 
 /**
- * Asks about gaps, not a script (docs/anthemos-2.md, "Prompts"): a prompt
+ * Asks about gaps, not a script (docs/anthemos.md, "Prompts"): a prompt
  * fires only when something usual is missing from today. Meals, sleep and
  * the evening are asked about from the start; water and moving only once
  * they show up on three of the last fourteen days. Prompts that go
@@ -143,7 +143,7 @@ object PromptRules {
     /**
      * A follow-up for an entry, when an obvious detail is missing: how long
      * a walk was, how much something bought cost, how many hours of sleep,
-     * who a meeting was with (docs/anthemos-2.md, "A day in detail"). At
+     * who a meeting was with (docs/anthemos.md, "A day in detail"). At
      * most two per entry: [round] is which this would be.
      */
     fun followUp(entry: Entry, round: Int = 1): Prompt? {

@@ -1,7 +1,7 @@
 // app/src/main/java/com/domain/app/device/Device.kt
 package com.domain.app.device
 
-/** The phone itself, said (docs/anthemos-2.md, "Phone"): the torch, an app, the battery. */
+/** The phone itself, said (docs/anthemos.md, "Phone"): the torch, an app, the battery. */
 sealed class Device {
     data class Torch(val on: Boolean) : Device()
     /** "Open Signal": an app by its name. */

@@ -12,7 +12,7 @@ import com.domain.app.voice.Focus
 import com.domain.app.voice.VoiceRequest
 import com.domain.app.voice.command
 
-/** Device: the phone itself, the torch, apps and the battery (docs/anthemos-2.md, "Phone"). */
+/** Device: the phone itself, the torch, apps and the battery (docs/anthemos.md, "Phone"). */
 object DeviceFocus {
 
     fun focus() = Focus(

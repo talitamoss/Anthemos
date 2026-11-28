@@ -8,7 +8,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
 /**
- * This copy's own name, colours and update channel (docs/anthemos-2.md,
+ * This copy's own name, colours and update channel (docs/anthemos.md,
  * "Your own Anthemos"), from `assets/look.json`: anthemos.org/make swaps
  * that file, the icons and the launcher name for each person's copy.
  * Plain Anthemos has no channel and follows the main builds.

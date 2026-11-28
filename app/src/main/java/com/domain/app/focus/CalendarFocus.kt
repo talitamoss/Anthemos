@@ -17,7 +17,7 @@ import java.time.ZonedDateTime
 
 /**
  * Calendar: Anthemos's own calendar and reminders, and Proton's read
- * through its share link (docs/anthemos-2.md, "Calendar").
+ * through its share link (docs/anthemos.md, "Calendar").
  */
 object CalendarFocus {
 

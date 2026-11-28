@@ -2,7 +2,7 @@
 package com.domain.app.voice
 
 /**
- * The rest of a day, as said (docs/anthemos-2.md, "A day in detail"):
+ * The rest of a day, as said (docs/anthemos.md, "A day in detail"):
  * meetings, people, medication, symptoms, mood, work, chores, what was
  * watched. Each kind says what detail it wants, read from the words where
  * said, and the questions asked after what's missing, at most two.
@@ -119,7 +119,7 @@ object Day {
     private const val MOODS = "good|great|happy|sad|flat|low|down|anxious|stressed|angry|calm|content|lonely|excited|grumpy|irritable|overwhelmed|okay|ok|fine|meh|off|peaceful|frustrated|upset|hopeful|grateful|blue|depressed|joyful|chill|relaxed"
     private const val ENERGY = "tired|exhausted|knackered|wrecked|drained|wired|energetic|energised|energized|sleepy|fatigued|no energy|low energy|lots of energy|full of energy|buzzing"
 
-    // ---- More of a life (docs/anthemos-2.md, "Kinds"): read before the kinds below, most particular first.
+    // ---- More of a life (docs/anthemos.md, "Kinds"): read before the kinds below, most particular first.
 
     /** "58", "seventy two", "one twenty", "a hundred", "36.8", "thirty six point eight", "8k", "ten thousand". */
     internal fun amount(said: String): Double? {

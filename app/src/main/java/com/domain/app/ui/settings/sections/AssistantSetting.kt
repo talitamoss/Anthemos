@@ -20,7 +20,7 @@ import com.domain.app.ui.settings.SettingsItem
 import com.domain.app.voice.Assistant
 
 /**
- * Hold power to listen (docs/anthemos-2.md, "Opened to listen"): whether
+ * Hold power to listen (docs/anthemos.md, "Opened to listen"): whether
  * Anthemos is the phone's digital assistant, and a tap to the phone's
  * choice of it. Android lets no app choose itself as the assistant.
  */

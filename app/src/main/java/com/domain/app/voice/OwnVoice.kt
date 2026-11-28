@@ -14,7 +14,7 @@ import java.nio.ByteOrder
 import kotlin.math.abs
 
 /**
- * Your own voice for Anthemos (docs/anthemos-2.md, "Your voice"): you read
+ * Your own voice for Anthemos (docs/anthemos.md, "Your voice"): you read
  * the sentences aloud one by one, and each recording is sealed into your
  * pod under `anthemos/voice/v1/`, ready to be made into a voice.
  */

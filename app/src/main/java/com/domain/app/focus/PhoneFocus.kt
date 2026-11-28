@@ -8,7 +8,7 @@ import com.domain.app.voice.VoiceRequest
 import com.domain.app.voice.command
 import java.time.ZonedDateTime
 
-/** Phone: what the phone noticed, read with usage access (docs/anthemos-2.md, "What the phone already knows"). */
+/** Phone: what the phone noticed, read with usage access (docs/anthemos.md, "What the phone already knows"). */
 object PhoneFocus {
     fun focus() = Focus(
         "phone", "What the phone noticed", listOf(

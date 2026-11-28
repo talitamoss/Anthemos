@@ -2,7 +2,7 @@
 package com.domain.app.kronk
 
 /**
- * Finds the Mate a heard name was meant to be (docs/anthemos-2.md, "Kronk").
+ * Finds the Mate a heard name was meant to be (docs/anthemos.md, "Kronk").
  *
  * The speech model only knows ordinary English words, so an unusual name
  * comes back as whatever it sounds closest to: Pargo as "pago" or "par go",

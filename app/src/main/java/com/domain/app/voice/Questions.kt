@@ -30,7 +30,7 @@ sealed class Question {
 
 /**
  * Spoken questions about the record, answered from the entries on the
- * phone, in words (docs/anthemos-2.md, build order 4). Rules for now; the
+ * phone, in words (docs/anthemos.md, build order 4). Rules for now; the
  * person's own server can take harder questions later.
  */
 object Questions {

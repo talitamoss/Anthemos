@@ -1,8 +1,8 @@
-# Anthemos 2.0
+# Anthemos
 
-Anthemos 2.0 is a voice-first tool for recording a life and getting things done, with very few screens. You talk, and it writes down what you said, works out what you meant, and either records it or acts on it. Everything stays yours: it is kept encrypted on the phone, signed, synced to your pod, and shared with Kronk only when you choose.
+Anthemos is a voice-first tool for recording a life and getting things done, with very few screens. You talk, and it writes down what you said, works out what you meant, and either records it or acts on it. Everything stays yours: it is kept encrypted on the phone, signed, synced to your pod, and shared with Kronk only when you choose.
 
-This branch starts from `smart-anthemos`, which added the Direct AI chat screen. It reuses the 14 kinds of entry and the encrypted storage from 1.x.
+Since 2.56 (Tal, 2026-11-28) it is just Anthemos: the app is `com.anthemos.app`, its branch is `main` (1.x kept on `anthemos-1`) and its builds are `anthemos-latest.*`; the version stays 2.x, the second major version. It started from `smart-anthemos`, which added the Direct AI chat screen. It reuses the 14 kinds of entry and the encrypted storage from 1.x.
 
 ## What it does
 
@@ -436,6 +436,8 @@ needs nothing: music, the Clock, the weather.
 
 **2.55:** The last build of the old Anthemos (`com.anthemos.app.two`): Move to the new Anthemos in Settings (above, Moving to the new Anthemos).
 
+**2.56:** Just Anthemos: the app is `com.anthemos.app` and is installed fresh, then filled by Move from 2.55 (above, Moving to the new Anthemos).
+
 **2.33:** Your pod: everything copied to it every hour, sealed on the phone first, with a recovery code to keep (above, Pod).
 
 **2.32:** Finding where the phone is asks Android's fused location first (Android 12+), which many phones place themselves through while the network and GPS providers stay quiet; the weather tile had said it couldn't tell where you were.
@@ -471,7 +473,7 @@ needs nothing: music, the Clock, the weather.
 ## Outside things we need
 
 - [ ] **Phones.** A Pixel 8 or newer (have one), plus a second Android phone for testing if possible.
-- [x] **Builds.** GitHub Actions builds and publishes every push to `anthemos-2`, signed with the fixed key. The keystore also needs a copy in ProtonPass.
+- [x] **Builds.** GitHub Actions builds and publishes every push to `main` (`anthemos-2` until 2.56), signed with the fixed key. The keystore also needs a copy in ProtonPass.
 - [ ] **Distribution.** Sideload first. Later: a Play Console account and a privacy policy. Play limits SMS permissions to default messaging apps, so calls are easy and texts are harder.
 - [ ] **Speech model.** Whisper (base or small, about 75–250 MB). MIT licence.
 - [ ] **Language model.** About 1 GB on the phone. Licence check: Qwen is Apache 2.0; Gemma and Llama have conditions.

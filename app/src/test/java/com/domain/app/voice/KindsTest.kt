@@ -6,7 +6,7 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
-/** The kinds added for more of a life (docs/anthemos-2.md, "Kinds"). */
+/** The kinds added for more of a life (docs/anthemos.md, "Kinds"). */
 class KindsTest {
     private val now = ZonedDateTime.of(2026, 11, 22, 18, 0, 0, 0, ZoneId.of("Australia/Sydney"))
     private val parser = RuleParser(now = { LocalTime.of(18, 0) }, today = { now })

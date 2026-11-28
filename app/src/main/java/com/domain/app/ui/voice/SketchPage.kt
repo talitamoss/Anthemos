@@ -69,7 +69,7 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 
 /**
- * Sketch (docs/anthemos-2.md, "Record and Sketch"): a pad to scribble on with
+ * Sketch (docs/anthemos.md, "Record and Sketch"): a pad to scribble on with
  * a finger, saved as a picture, and a strip of past sketches to open or delete.
  */
 @Composable

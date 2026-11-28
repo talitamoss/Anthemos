@@ -9,7 +9,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * Changing something already kept, by saying so (docs/anthemos-2.md,
+ * Changing something already kept, by saying so (docs/anthemos.md,
  * "Changing an entry"): "change the coffee to tea", "it was tea, not
  * coffee", "make that two coffees", "delete the coffee", "the walk was at
  * eight", "that was yesterday".

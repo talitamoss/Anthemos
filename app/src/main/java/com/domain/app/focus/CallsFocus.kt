@@ -19,7 +19,7 @@ import kotlinx.coroutines.withContext
 
 /**
  * Calls: phoning people from the contacts, always asked first
- * (docs/anthemos-2.md, "Where it stands", alpha 3).
+ * (docs/anthemos.md, "Where it stands", alpha 3).
  */
 object CallsFocus {
 

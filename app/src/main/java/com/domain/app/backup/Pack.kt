@@ -15,7 +15,7 @@ import java.time.Instant
 import java.time.ZoneOffset
 
 /**
- * How the phone's own records are bundled for the pod (docs/anthemos-2.md,
+ * How the phone's own records are bundled for the pod (docs/anthemos.md,
  * "Phone backup"): texts and calls in one file a month, contacts in one
  * file. Bundles only grow: what is on the phone is added to what the pod
  * already holds, so a wiped or new phone never shrinks the backup.

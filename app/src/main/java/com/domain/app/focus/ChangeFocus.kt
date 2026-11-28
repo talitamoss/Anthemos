@@ -17,7 +17,7 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 
-/** Change: fixing what was kept (docs/anthemos-2.md, "Words first", Changing an entry). */
+/** Change: fixing what was kept (docs/anthemos.md, "Words first", Changing an entry). */
 object ChangeFocus {
 
     fun focus() = Focus(

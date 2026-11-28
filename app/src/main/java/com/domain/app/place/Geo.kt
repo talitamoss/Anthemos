@@ -16,7 +16,7 @@ data class Fix(val lat: Double, val lng: Double, val accuracy: Float, val time: 
 
 /**
  * A place named by voice ("this is home"). Kept on the phone only: no map
- * service is asked what anywhere is called (docs/anthemos-2.md, "Places").
+ * service is asked what anywhere is called (docs/anthemos.md, "Places").
  */
 data class Place(
     val id: String,

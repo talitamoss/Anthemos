@@ -28,7 +28,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * The phone's contacts, texts and call log, kept on your pod and put back
- * on a new or wiped phone (docs/anthemos-2.md, "Phone backup"). Sealed
+ * on a new or wiped phone (docs/anthemos.md, "Phone backup"). Sealed
  * with the pod's key like everything else, under `anthemos/phone/v1/`.
  */
 class PhoneBackup(private val context: Context) {

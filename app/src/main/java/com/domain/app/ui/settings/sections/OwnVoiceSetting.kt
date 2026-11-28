@@ -38,7 +38,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
- * Your voice (docs/anthemos-2.md, "Your voice"): read the sentences aloud,
+ * Your voice (docs/anthemos.md, "Your voice"): read the sentences aloud,
  * one at a time, as many at a sitting as you like; each is sealed into your pod.
  */
 @Composable

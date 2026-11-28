@@ -15,7 +15,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * Asks from Kronk (docs/anthemos-2.md, "Asks from Kronk"; Kronk's
+ * Asks from Kronk (docs/anthemos.md, "Asks from Kronk"; Kronk's
  * docs/spaces/map.md). Kronk's website keeps what it asked and opens
  * Anthemos with only its token (`anthemos://kronk/ask?id=…&server=…&for=…`).
  * Anthemos reads the ask with its own sign-in, so only an ask made in the

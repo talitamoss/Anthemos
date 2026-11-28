@@ -19,7 +19,7 @@ import com.domain.app.focus.Turn
 import java.time.ZonedDateTime
 
 /**
- * Everything Anthemos understands, in one place (docs/anthemos-2.md,
+ * Everything Anthemos understands, in one place (docs/anthemos.md,
  * "Commands").
  *
  * A [Focus] is one area of what it does (Log, Calendar, Places...), and lives

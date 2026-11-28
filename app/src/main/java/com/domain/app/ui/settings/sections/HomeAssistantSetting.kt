@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Connecting Home Assistant (docs/anthemos-2.md, "Home"): its address, as
+ * Connecting Home Assistant (docs/anthemos.md, "Home"): its address, as
  * used at home or over the VPN, and a long-lived token made in its profile
  * page, under Security. Checked before it's kept.
  */

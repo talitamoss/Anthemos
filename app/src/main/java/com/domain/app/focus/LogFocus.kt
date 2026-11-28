@@ -18,7 +18,7 @@ import java.util.UUID
 
 /**
  * Log: things that happened, kept as said with what was found in them
- * (docs/anthemos-2.md, "Words first"). Also what every other focus falls
+ * (docs/anthemos.md, "Words first"). Also what every other focus falls
  * back on when words turn out not to be a command, and the answers to
  * prompts and follow-ups.
  */

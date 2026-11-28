@@ -2,7 +2,7 @@
 package com.domain.app.media
 
 /**
- * Music, through whichever app plays it on the phone (docs/anthemos-2.md,
+ * Music, through whichever app plays it on the phone (docs/anthemos.md,
  * "Music"). Said as a command: "play", "pause", "skip", "play Bonobo".
  * "I played tennis" is something that happened, not this.
  */

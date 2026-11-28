@@ -18,7 +18,7 @@ import java.io.File
 import java.time.Instant
 
 /**
- * What is on your pod (docs/anthemos-2.md, "Your pod"), read from the pod
+ * What is on your pod (docs/anthemos.md, "Your pod"), read from the pod
  * itself rather than from what the phone thinks it sent. Everything there is
  * sealed under scrambled names, so each is named here: one the phone also
  * has is known by its sealed name; one it doesn't is opened with the key.

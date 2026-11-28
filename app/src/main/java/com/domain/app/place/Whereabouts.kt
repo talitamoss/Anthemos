@@ -6,7 +6,7 @@ import com.domain.app.voice.RuleReader
 import java.time.LocalDate
 import java.time.ZonedDateTime
 
-/** Something said about where you are (docs/anthemos-2.md, "Places"). */
+/** Something said about where you are (docs/anthemos.md, "Places"). */
 sealed class Whereabouts {
     /** "This is home", "call this place the gym". */
     data class Name(val name: String) : Whereabouts()

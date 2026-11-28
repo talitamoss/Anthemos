@@ -14,7 +14,7 @@ import java.time.temporal.TemporalAdjusters
 /**
  * Reads a calendar shared as a link (an .ics file: Proton's "Share with
  * anyone", Google's secret address) into [Event]s, with repeating events
- * worked out over a window (docs/anthemos-2.md, "Calendar"). Only what
+ * worked out over a window (docs/anthemos.md, "Calendar"). Only what
  * answering needs: titles, times, places, and the usual repeats.
  */
 object Ics {

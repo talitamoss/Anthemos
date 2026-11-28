@@ -31,7 +31,7 @@ import org.vosk.Recognizer
 import kotlin.math.sqrt
 
 /**
- * Hey Poly (docs/anthemos-2.md, "Hey Poly"): listens for one phrase, all
+ * Hey Poly (docs/anthemos.md, "Hey Poly"): listens for one phrase, all
  * the time, and opens Speak listening when it hears it. Nothing is kept or
  * sent; audio is only checked for the phrase, on the phone.
  *
@@ -411,7 +411,7 @@ class SilenceWatch(private val limitMs: Long = LIMIT_MS) {
 }
 
 /**
- * When Hey Poly counts as said (docs/anthemos-2.md, "Hey Poly"). The
+ * When Hey Poly counts as said (docs/anthemos.md, "Hey Poly"). The
  * recogniser only knows a few words, so it fits whatever it hears to the
  * nearest of them. To keep that from opening Speak:
  * - the words around the phrase are in its list too ([DECOYS]), so ordinary

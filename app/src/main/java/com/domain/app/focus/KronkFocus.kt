@@ -19,7 +19,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * Kronk: sharing with Kronk, signed by this phone (docs/anthemos-2.md,
+ * Kronk: sharing with Kronk, signed by this phone (docs/anthemos.md,
  * "Kronk"). Anything that leaves the phone is asked first.
  */
 object KronkFocus {
