@@ -428,6 +428,8 @@ needs nothing: music, the Clock, the weather.
 
 **2.53:** Your pod: a page showing what's on it, read from the pod (above, Your pod).
 
+**2.54:** 2.52 and 2.53 crashed on opening: the spiral's outline was longer than Android's build tools keep, so it is now written more compactly (the same picture).
+
 **2.33:** Your pod: everything copied to it every hour, sealed on the phone first, with a recovery code to keep (above, Pod).
 
 **2.32:** Finding where the phone is asks Android's fused location first (Android 12+), which many phones place themselves through while the network and GPS providers stay quiet; the weather tile had said it couldn't tell where you were.
