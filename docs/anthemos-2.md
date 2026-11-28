@@ -228,6 +228,16 @@ Everything in the encrypted store is copied to your Solid pod (`pod/`, since 2.3
 - **Making a pod with Kronk** (since 2.34): Settings, Pod, Link with Kronk (Create with Kronk until 2.46) opens `pod.anthemos.org/signup/start` in the browser. Kronk asks whether Anthemos Pods may know who you are (`openid profile` only: your username, nothing to post with). A small service on the anthemos server (`signup.py`, standard library only) makes your pod at `pod.anthemos.org/<kronk username>/` the first time, with its top folder private and only the profile public, and a fresh client credential each time you sign in. The browser comes back to `anthemos://pod/joined` with a one-time pickup code, which the app trades for the credential, so no secret is ever in a web address; then it connects as above and shows the recovery code. Signing in again from a new phone finds the same pod and asks for its recovery code. If a pod with your Kronk name is already there but wasn't made this way (Tal's, made by hand), Anthemos asks for that pod's own login once (the browser comes back with `?claim=` instead of a pickup code, and the app posts the login to `/signup/claim`), links it to your Kronk account and carries on; the password is used only then (5 tries). Since 2.37 the Kronk step opens over Anthemos (a Custom Tab), not off in the browser. Accounts can only be made by that service: the pod server refuses account creation from outside. Each pod may hold 1 GB, watched nightly rather than enforced (the pod server's own quota re-measures the whole pod on every write). Later (Tal, 2026-11-23), the other way round: logging in to Kronk with Anthemos, the pod's identity being the one that stays.
 - Tal's pod is `https://pod.anthemos.org/tal/` (Community Solid Server 7.2.0; 7.3.0 crashed hourly), made before sign-ups by hand.
 
+### Your pod
+
+What's on the pod, read from the pod itself rather than from what the phone thinks it sent (since 2.53; Tal, 2026-11-28). Settings, Connections, Pod, What's on it (`ui/settings/sections/PodPage.kt`, `pod/PodContents.kt`). It only shows; nothing is changed. Everything there is sealed under scrambled names, so each is named on the phone: one the phone also has is known by its sealed name, one it doesn't (from another phone) is opened with the key. One tile for each kind; tap one to see inside.
+
+- **Space:** the pod's files added up, out of the 1 GB, and how much of it is Anthemos's. Sizes come from the pod server's own listing.
+- **Things said:** how many entries, from when to when, and the kinds their readings found (food, drink…); also how many are on the phone and not yet on the pod, and the other way round. At most 500 not on the phone are opened at once; more are counted, not read.
+- **Recordings:** each by its name, or its day, with its size; played from the pod's copy. **Sketches:** as thumbnails, from the phone's copy when it has one. The name and transcript notes beside them aren't counted. At most 30 from another phone are opened to tell them from notes.
+- **Phone backup:** contacts, texts and calls, how many and the months they cover, from the backup's own list.
+- **Your voice:** how many of the 593 sentences are recorded.
+
 ## Phone backup
 
 What a phone reset loses and no other backup keeps: your contacts, texts and call log, kept on your pod (`backup/`, since 2.39; Tal, 2026-11-24). Settings, Connections, Phone backup, once a pod is connected.
@@ -415,6 +425,8 @@ needs nothing: music, the Clock, the weather.
 **2.51:** Installing an update that stalls (Android's prompt dismissed or never shown) offers Try again instead of waiting forever.
 
 **2.52:** The listen button on the home page shows the Anthemos spiral instead of a mic (above, One page).
+
+**2.53:** Your pod: a page showing what's on it, read from the pod (above, Your pod).
 
 **2.33:** Your pod: everything copied to it every hour, sealed on the phone first, with a recovery code to keep (above, Pod).
 

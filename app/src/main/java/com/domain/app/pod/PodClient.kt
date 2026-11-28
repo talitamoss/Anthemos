@@ -68,18 +68,42 @@ class PodClient(
     }
 
     /** The names in a container (a path ending in "/"); empty when it isn't there yet. */
-    fun list(container: String): List<String> {
+    fun list(container: String): List<String> = contents(container).map { it.name }
+
+    /** What a container holds, with each one's size and when it last changed, where the pod says. */
+    data class Held(val name: String, val size: Long?, val modified: java.time.Instant?) {
+        val isContainer get() = name.endsWith("/")
+    }
+
+    fun contents(container: String): List<Held> {
         val url = pod + container
         val text = send("GET", url, missingOk = true) { it.get().header("Accept", "application/ld+json") }.use { r ->
             if (r.code == 404) return emptyList()
             r.body?.string().orEmpty()
         }
         val graph = Json.parseToJsonElement(text).let { if (it is JsonArray) it else (it.jsonObject["@graph"] as? JsonArray) ?: JsonArray(listOf(it)) }
-        return graph.flatMap { node ->
-            val o = node as? JsonObject ?: return@flatMap emptyList()
+        val nodes = graph.mapNotNull { it as? JsonObject }
+        val names = nodes.flatMap { o ->
             if (o["@id"]?.jsonPrimitive?.content?.let { resolve(url, it) } != url) return@flatMap emptyList()
             (o[CONTAINS] as? JsonArray).orEmpty().mapNotNull { it.jsonObject["@id"]?.jsonPrimitive?.content }
-        }.map { resolve(url, it).removePrefix(url) }.filter { it.isNotEmpty() }
+        }.map { resolve(url, it) }
+        // The server describes each one beside the container: its size and when it changed.
+        val about = nodes.associateBy { o -> o["@id"]?.jsonPrimitive?.content?.let { resolve(url, it) } }
+        return names.map { full ->
+            val o = about[full]
+            Held(
+                name = full.removePrefix(url),
+                size = o?.let { value(it, SIZE) }?.toLongOrNull(),
+                modified = o?.let { value(it, MODIFIED) }?.let { runCatching { java.time.Instant.parse(it) }.getOrNull() }
+            )
+        }.filter { it.name.isNotEmpty() }
+    }
+
+    /** One value in expanded JSON-LD: a list of `{"@value": …}`, or the value itself. */
+    private fun value(o: JsonObject, key: String): String? {
+        val v = o[key] ?: return null
+        val first = (v as? JsonArray)?.firstOrNull() ?: v
+        return ((first as? JsonObject)?.get("@value") ?: first).jsonPrimitive.content
     }
 
     private fun resolve(base: String, ref: String) = base.toHttpUrl().resolve(ref).toString()
@@ -135,5 +159,7 @@ class PodClient(
     companion object {
         private val BYTES = "application/octet-stream".toMediaType()
         private const val CONTAINS = "http://www.w3.org/ns/ldp#contains"
+        private const val SIZE = "http://www.w3.org/ns/posix/stat#size"
+        private const val MODIFIED = "http://purl.org/dc/terms/modified"
     }
 }

@@ -45,7 +45,8 @@ import java.time.format.DateTimeFormatter
 
 /**
  * Your pod (docs/anthemos-2.md, "Pod"): connect with a credential made on
- * the pod's account page, keep the recovery code, sync now, disconnect.
+ * the pod's account page, see what's on it, keep the recovery code, sync
+ * now, disconnect.
  */
 @Composable
 fun PodSetting() {
@@ -71,6 +72,8 @@ fun PodSetting() {
     )
 
     code?.let { RecoveryCodeDialog(it) { code = null; tick++ } }
+    var looking by remember { mutableStateOf(false) }
+    if (looking) PodPage(onClose = { looking = false; tick++ })
 
     if (!open) return
     var message by remember { mutableStateOf<String?>(null) }
@@ -111,6 +114,7 @@ fun PodSetting() {
         dismissButton = {
             if (status.connected) {
                 Column {
+                    TextButton(onClick = { looking = true; open = false }) { Text("What's on it") }
                     TextButton(onClick = { code = sync.recoveryCode(); open = false }) { Text("Recovery code") }
                     TextButton(onClick = {
                         sync.forget()
