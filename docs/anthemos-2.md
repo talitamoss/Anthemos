@@ -248,6 +248,10 @@ What a phone reset loses and no other backup keeps: your contacts, texts and cal
 - **Restore to this phone** adds only what the phone is missing; nothing on it is changed or removed. Contacts come back as contacts kept on the phone, not in an account. Android lets only the texting app write texts, so for texts Anthemos asks to be the texting app for that moment, then sends you to choose yours again (`backup/TextingApp.kt`). Becoming the texting app can restart Anthemos, so the texts are marked as waiting (for ten minutes) and put back by `TextsRestore` on whichever screen Anthemos opens to, not by the Settings dialog that asked (2.41). The parts a texting app must have are switched off except then, so Anthemos isn't offered for text links. A text arriving meanwhile is filed in the inbox; an MMS in that moment is lost.
 - **Allowed by you:** contacts, texts and call log permissions, asked when backup is turned on or a restore starts. A kind not allowed is left out. Android keeps Wi-Fi passwords, other apps' data and system settings from apps, so those can't be backed up here.
 
+## Moving to the new Anthemos
+
+Since 2.56 the app's id is `com.anthemos.app` (Tal, 2026-11-28: just Anthemos, not Anthemos 2; the version stays 2.x, the second major version). It was `com.anthemos.app.two`, and Android treats a new id as another app, so the old one can't update into it. 2.55 is the old one's last build: Settings shows **Move to the new Anthemos**, which links to the new one's download and, once it's installed, hands everything over (`move/Move.kt`, `move/MoveIn.kt`): files (recordings, sketches, your voice, Hey Poly's training, settings kept by DataStore), the store's database, and every settings file. Settings locked with the phone's keystore can't be copied as they are, since each app's keystore is its own, so the old app writes them out plainly in the handed-over file and the new one locks them again with its own key. The file goes only to `com.anthemos.app` signed with the same key (checked from the calling app), through a one-time read grant, and the old app deletes it once handed over; the new one puts it in place at its next start, before anything is opened, replacing what was there. Not moved: the Kronk link, which rests on a key that can't leave the old app's keystore (link again), the speech model (unpacked again), and Android's permissions and roles (asked again). Then the old one offers to uninstall itself.
+
 ## Your voice
 
 Anthemos speaking in your own voice, or later a Mate's (Tal, 2026-11-26). Settings, Anthemos, Your voice, once a pod is connected (`voice/OwnVoice.kt`, since 2.45).
@@ -429,6 +433,8 @@ needs nothing: music, the Clock, the weather.
 **2.53:** Your pod: a page showing what's on it, read from the pod (above, Your pod).
 
 **2.54:** 2.52 and 2.53 crashed on opening: the spiral's outline was longer than Android's build tools keep, so it is now written more compactly (the same picture).
+
+**2.55:** The last build of the old Anthemos (`com.anthemos.app.two`): Move to the new Anthemos in Settings (above, Moving to the new Anthemos).
 
 **2.33:** Your pod: everything copied to it every hour, sealed on the phone first, with a recovery code to keep (above, Pod).
 

@@ -60,6 +60,8 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
+        <!-- Moving to the new Anthemos (move/Move.kt): the old one looks for the new one. -->
+        <package android:name="com.anthemos.app" />
     </queries>
     
     <application
@@ -203,6 +205,25 @@
                 <data android:scheme="mmsto" />
             </intent-filter>
         </activity>
+
+        <!-- Moving to the new Anthemos (move/Move.kt): the new one takes the old one's file,
+             only from Anthemos signed with the same key (checked in Move.stage). -->
+        <activity android:name=".move.MoveIn" android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="com.anthemos.MOVE_IN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.move"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/move_paths" />
+        </provider>
 
 	<!-- Disable default WorkManager initialization since we're using on-demand initialization -->
 <provider

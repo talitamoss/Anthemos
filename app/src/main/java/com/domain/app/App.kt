@@ -23,6 +23,12 @@ class App : Application(), Configuration.Provider {
     lateinit var encryptionManager: EncryptionManager
         private set
     
+    override fun attachBaseContext(base: android.content.Context) {
+        super.attachBaseContext(base)
+        // A move from the old Anthemos, put in place before anything opens (move/Move.kt).
+        runCatching { com.domain.app.move.Move.applyStaged(this) }
+    }
+
     override fun onCreate() {
         super.onCreate()
         com.domain.app.ui.theme.Look.load(this)

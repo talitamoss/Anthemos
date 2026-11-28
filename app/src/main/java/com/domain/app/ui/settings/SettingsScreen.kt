@@ -17,6 +17,7 @@ import androidx.navigation.NavController
 import com.domain.app.BuildConfig
 import com.domain.app.ui.settings.sections.HeyPolySetting
 import com.domain.app.ui.settings.sections.AssistantSetting
+import com.domain.app.ui.settings.sections.MoveSetting
 import com.domain.app.ui.settings.sections.OwnVoiceSetting
 import com.domain.app.ui.settings.sections.ConnectionsSettings
 import com.domain.app.update.UpdateCard
@@ -76,6 +77,11 @@ fun SettingsScreen(
         // Hey Poly and updates, moved here from Speak.
         item {
             SettingsSection(title = com.domain.app.ui.theme.Look.current.name) {
+                // Only in the old Anthemos (move/Move.kt).
+                if (com.domain.app.move.Move.isOld(androidx.compose.ui.platform.LocalContext.current)) {
+                    MoveSetting()
+                    Divider(modifier = Modifier.padding(horizontal = 16.dp))
+                }
                 HeyPolySetting()
                 Divider(modifier = Modifier.padding(horizontal = 16.dp))
                 AssistantSetting()

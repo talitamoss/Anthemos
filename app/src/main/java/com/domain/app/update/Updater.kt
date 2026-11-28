@@ -47,7 +47,12 @@ sealed class UpdateState {
 object Updater {
     /** A person's own copy follows its own builds, remade with their look (Look.channel). */
     private val BASE = "https://anthemos.org/builds/" + (Look.current.channel?.let { "u/$it/" } ?: "")
-    private val MANIFEST = BASE + (if (Look.current.channel != null) "latest.json" else "anthemos2-latest.json")
+    private val MANIFEST = BASE + when {
+        Look.current.channel != null -> "latest.json"
+        // The old Anthemos (com.anthemos.app.two) follows its own last builds; see move/Move.kt.
+        BuildConfig.APPLICATION_ID == com.domain.app.move.Move.OLD -> "anthemos2-latest.json"
+        else -> "anthemos-latest.json"
+    }
     private const val ACTION_STATUS = "com.anthemos.UPDATE_STATUS"
 
     private val client = OkHttpClient()

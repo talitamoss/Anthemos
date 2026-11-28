@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The file the old Anthemos hands to the new one (move/Move.kt). -->
+<paths>
+    <cache-path name="move" path="move/" />
+</paths>
