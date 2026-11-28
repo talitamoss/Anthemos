@@ -40,7 +40,9 @@ fun UpdateCard(modifier: Modifier = Modifier) {
         is UpdateState.Available -> "Update ready: ${s.release.versionName}" to
             ("Update" to { scope.launch { Updater.install(context, s.release) }; Unit })
         is UpdateState.Downloading -> "Downloading ${s.release.versionName}… ${s.percent}%" to null
-        UpdateState.Installing -> "Installing…" to null
+        // If Android's install prompt was dismissed or never showed, nothing
+        // reports back, so this can wait forever; let it be started again.
+        UpdateState.Installing -> "Installing…" to ("Try again" to { scope.launch { Updater.check(asked = true, again = true) }; Unit })
         is UpdateState.NeedsPermission -> "Allow Anthemos to install updates, then come back and tap Update" to
             ("Allow" to {
                 context.startActivity(Updater.permissionSettings(context))

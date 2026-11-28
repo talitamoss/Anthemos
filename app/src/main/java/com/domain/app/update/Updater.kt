@@ -54,9 +54,9 @@ object Updater {
     private val _state = MutableStateFlow<UpdateState>(UpdateState.Idle)
     val state: StateFlow<UpdateState> = _state.asStateFlow()
 
-    /** Looks for a newer build; quiet when offline. */
-    suspend fun check(asked: Boolean = false) = withContext(Dispatchers.IO) {
-        if (_state.value is UpdateState.Downloading || _state.value is UpdateState.Installing) return@withContext
+    /** Looks for a newer build; quiet when offline. [again]: even while an install is waiting. */
+    suspend fun check(asked: Boolean = false, again: Boolean = false) = withContext(Dispatchers.IO) {
+        if (_state.value is UpdateState.Downloading || (_state.value is UpdateState.Installing && !again)) return@withContext
         if (asked) _state.value = UpdateState.Checking
         val release = runCatching {
             client.newCall(Request.Builder().url(MANIFEST).build()).execute().use { response ->

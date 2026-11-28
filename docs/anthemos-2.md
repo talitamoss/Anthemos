@@ -412,6 +412,8 @@ needs nothing: music, the Clock, the weather.
 
 **2.50:** Rename a recording by tapping its name; write out what was said in it; no delete for recordings (above, Record and Sketch).
 
+**2.51:** Installing an update that stalls (Android's prompt dismissed or never shown) offers Try again instead of waiting forever.
+
 **2.33:** Your pod: everything copied to it every hour, sealed on the phone first, with a recovery code to keep (above, Pod).
 
 **2.32:** Finding where the phone is asks Android's fused location first (Android 12+), which many phones place themselves through while the network and GPS providers stay quiet; the weather tile had said it couldn't tell where you were.
