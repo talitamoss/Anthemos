@@ -19,6 +19,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontWeight
+import com.domain.app.R
 import com.domain.app.reflect.Ahead
 import com.domain.app.reflect.Reflection
 import android.content.Context
@@ -30,6 +31,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
@@ -55,7 +57,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FiberManualRecord
@@ -194,7 +195,7 @@ fun VoiceScreen(
 
         HorizontalPager(pager, Modifier.fillMaxWidth().weight(1f)) { page ->
             if (page == 0) Column(Modifier.fillMaxSize()) {
-                // The mic, in the middle: a white ring, glaucous while it listens.
+                // The listen button, in the middle: the spiral in a white ring, glaucous while it listens.
                 Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                     if (listening) {
                         val pulse = rememberInfiniteTransition(label = "listening")
@@ -216,7 +217,8 @@ fun VoiceScreen(
                             contentColor = if (listening) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
                         )
                     ) {
-                        Icon(if (listening) Icons.Filled.Stop else Icons.Filled.Mic, contentDescription = null, modifier = Modifier.size(48.dp))
+                        if (listening) Icon(Icons.Filled.Stop, contentDescription = null, modifier = Modifier.size(48.dp))
+                        else Icon(painterResource(R.drawable.anthemos_spiral), contentDescription = null, modifier = Modifier.size(84.dp))
                     }
                 }
                 Said(state, viewModel)

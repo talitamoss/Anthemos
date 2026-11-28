@@ -210,7 +210,7 @@ The test phone is a Pixel 8 or newer, so on-phone AI is the default and the serv
 
 Since 2.26 Anthemos is one page (`ui/voice/VoiceScreen.kt`; Tal, 2026-11-22: clean, clear, not overstimulating). From the top: Anthemos and Settings; coming up; the reflections; today's entries; what was heard and said back, with any buttons; a box to type in; and the mic, a white ring at the bottom that turns glaucous while it listens. The look is anthemos.org's: black, white, glaucous (#6ECBB5) for what matters now, grey for what is quieter, a dashboard of square tiles two to a row (since 2.30), each a 1px line round a barely raised black, JetBrains Mono throughout (`ui/theme/`, bundled, SIL Open Font License). There is no light mode and no wallpaper colour. The old Collect and Reflect pages and the bar are gone from view.
 
-Since 2.48 the page is two, side by side (Tal, 2026-11-26: a simple listening button in the middle). The first is the mic alone in the middle, what was heard and said back under it, and Record and Sketch below. Swipe for the second: the dashboard above, then the box to type in. Two dots at the bottom say which page is showing; being opened to listen goes back to the first.
+Since 2.48 the page is two, side by side (Tal, 2026-11-26: a simple listening button in the middle). The first is the listen button alone in the middle (a mic until 2.52, now the Anthemos spiral; Tal, 2026-11-28), what was heard and said back under it, and Record and Sketch below. Swipe for the second: the dashboard above, then the box to type in. Two dots at the bottom say which page is showing; being opened to listen goes back to the first.
 
 ## Record and Sketch
 
@@ -413,6 +413,8 @@ needs nothing: music, the Clock, the weather.
 **2.50:** Rename a recording by tapping its name; write out what was said in it; no delete for recordings (above, Record and Sketch).
 
 **2.51:** Installing an update that stalls (Android's prompt dismissed or never shown) offers Try again instead of waiting forever.
+
+**2.52:** The listen button on the home page shows the Anthemos spiral instead of a mic (above, One page).
 
 **2.33:** Your pod: everything copied to it every hour, sealed on the phone first, with a recovery code to keep (above, Pod).
 
