@@ -37,7 +37,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun MoveSetting() {
     val context = LocalContext.current
-    if (!Move.isOld(context)) return
+    if (!Move.isOld(context)) return MoveFailed()
     val scope = rememberCoroutineScope()
     // Back from installing the new one: look again.
     var resumed by remember { mutableIntStateOf(0) }
@@ -99,6 +99,18 @@ fun MoveSetting() {
             dismissButton = { TextButton(onClick = { asking = false }) { Text("Not now") } }
         )
     }
+}
+
+/** In the new Anthemos: only if a move didn't finish, and why. */
+@Composable
+private fun MoveFailed() {
+    val why = Move.failed(LocalContext.current) ?: return
+    SettingsItem(
+        icon = Icons.Default.Upgrade,
+        title = "The move didn't finish",
+        subtitle = "It will try again next time Anthemos opens. $why",
+        onClick = {}
+    )
 }
 
 private const val NEW_APK = "https://anthemos.org/builds/anthemos-latest.apk"

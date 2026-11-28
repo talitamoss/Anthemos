@@ -42,6 +42,7 @@ object Move {
     private const val MODEL = "vosk-model-small-en-us-0.15"
 
     private const val STAGED = "move-in.zip"
+    private const val FAILED = "move-failed.txt"
 
     fun isOld(context: Context) = context.packageName == OLD
 
@@ -86,10 +87,23 @@ object Move {
         context.contentResolver.openInputStream(uri)!!.use { input -> staged.outputStream().use { input.copyTo(it) } }
     }
 
-    /** New app, first thing at each start: puts a staged move in place, replacing what's here. */
+    /** New app: why the last move didn't finish, if it didn't. */
+    fun failed(context: Context): String? = File(context.filesDir, FAILED).takeIf { it.exists() }?.readText()
+
+    /**
+     * New app, first thing at each start: puts a staged move in place, replacing what's here.
+     * If it fails, the file stays for the next start and Settings says why.
+     */
     fun applyStaged(context: Context) {
         val staged = File(context.filesDir, STAGED)
         if (!staged.exists()) return
+        val failed = File(context.filesDir, FAILED)
+        runCatching { apply(context, staged) }
+            .onSuccess { staged.delete(); failed.delete() }
+            .onFailure { failed.writeText("${it.javaClass.simpleName}: ${it.message}") }
+    }
+
+    private fun apply(context: Context, staged: File) {
         val databases = context.getDatabasePath("x").parentFile!!.apply { mkdirs() }
         databases.listFiles().orEmpty().forEach { it.delete() }
         ZipInputStream(staged.inputStream().buffered()).use { zip ->
@@ -103,7 +117,6 @@ object Move {
                 }
             }
         }
-        staged.delete()
     }
 
     private fun write(root: File, path: String, zip: ZipInputStream) {

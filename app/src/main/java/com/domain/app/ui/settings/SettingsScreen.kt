@@ -77,8 +77,9 @@ fun SettingsScreen(
         // Hey Poly and updates, moved here from Speak.
         item {
             SettingsSection(title = com.domain.app.ui.theme.Look.current.name) {
-                // Only in the old Anthemos (move/Move.kt).
-                if (com.domain.app.move.Move.isOld(androidx.compose.ui.platform.LocalContext.current)) {
+                // In the old Anthemos, or in the new one if a move didn't finish (move/Move.kt).
+                val context = androidx.compose.ui.platform.LocalContext.current
+                if (com.domain.app.move.Move.isOld(context) || com.domain.app.move.Move.failed(context) != null) {
                     MoveSetting()
                     Divider(modifier = Modifier.padding(horizontal = 16.dp))
                 }
