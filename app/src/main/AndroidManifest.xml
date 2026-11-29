@@ -213,6 +213,9 @@
             <intent-filter>
                 <action android:name="com.anthemos.MOVE_IN" />
                 <category android:name="android.intent.category.DEFAULT" />
+                <!-- The file comes as content:// with a type (application/zip); without
+                     a type here Android finds no match and the old app crashes (2.58). -->
+                <data android:mimeType="*/*" />
             </intent-filter>
         </activity>
         <provider
