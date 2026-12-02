@@ -184,7 +184,7 @@ fun VoiceScreen(
     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(com.domain.app.ui.theme.Look.current.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            // Hey Poly and updates live in Settings; a dot here when an update is ready.
+            // Whistle to wake and updates live in Settings; a dot here when an update is ready.
             IconButton(onClick = onNavigateToSettings) {
                 Box {
                     Icon(Icons.Outlined.Settings, contentDescription = if (updateReady) "Settings, update ready" else "Settings", tint = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -47,13 +47,13 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Hey Poly can only take the microphone while Anthemos is on screen; after that it keeps it.
+        // The whistle listener can only take the microphone while Anthemos is on screen; after that it keeps it.
         WakeService.refresh(this)
     }
 
     private fun noteListen(intent: Intent?) {
         if (intent?.action !in LISTEN_ACTIONS) return
-        // Heard Hey Poly, held power, or the Listen tile: open over the lock screen, and wake the screen.
+        // Heard your whistle, held power, or the Listen tile: open over the lock screen, and wake the screen.
         if (intent?.getBooleanExtra(WakeService.EXTRA_WAKE, false) == true && android.os.Build.VERSION.SDK_INT >= 27) {
             setShowWhenLocked(true)
             setTurnScreenOn(true)

@@ -68,7 +68,7 @@ fun OwnVoiceSetting() {
         stopPlaying()
         message = null
         clip = null
-        WakeService.appListening = true // Hey Poly lets go of the microphone
+        WakeService.appListening = true // the whistle listener lets go of the microphone
         recorder.start()
         recording = true
     }

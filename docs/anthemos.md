@@ -29,15 +29,17 @@ Not on a big model on the phone, and not on a server we run for everyone: on **e
 
 Beside that, since 2.47, **the members' AI** (Tal, 2026-11-26): one model on the Anthemos server, shared by everyone with a pod there, for questions the phone can't answer. It keeps nothing, so no one's words are kept or shared; see Members AI.
 
-## Hey Poly
+## Whistle to wake
 
-The **Hey Poly** switch in Settings (`ui/settings/sections/HeyPolySetting.kt`) turns on listening for one phrase, all the time, until it's switched off (`voice/WakeService.kt`). On hearing it, a short tone, and Speak opens listening, over the lock screen if need be. "Anthemos" isn't a word the speech model knows, so the phrase is Hey Poly (also heard as Polly, Pauly, Paulie).
+Since 2.59 (Tal, 2026-12-02: "activate anthemos with a whistle instead of 'hey polly'", their own whistle, replacing Hey Poly). The **Whistle to wake** switch in Settings (`ui/settings/sections/WhistleSetting.kt`) turns on listening for your whistle, all the time, until it's switched off (`voice/WakeService.kt`). On hearing it, a short tone, and Speak opens listening, over the lock screen if need be. Until 2.58 it listened for the phrase "Hey Poly" with the speech model.
 
-- **Only the phrase on its own opens Speak** (`WakePhrase`): a finished stretch of speech, never the recogniser's half-way guess, that is just "Hey Poly" with "hey" heard surely and the name fairly surely (from 30%, since its sureness is split between spellings that sound alike; the recogniser is given only poly and polly since 2.36). Ordinary words close to it (hey, holy, police, play and the like) are in the recogniser's list too, so speech lands on them instead of being bent into the phrase.
-- **Nothing is kept or sent.** Audio is only checked for the phrase, on the phone, by the same Vosk model Speak uses (loaded once for both, `voice/SpeechModel.kt`).
-- **Light on battery:** each fifth of a second is measured first, and only sound louder than the room's own noise goes to the recogniser (`SoundGate`), which knows only the phrase. It lets go of the microphone during calls, on battery saver, below 15% (unless charging), and while Speak is listening.
+- **Teaching it your whistle:** **Teach it your whistle** (also offered when the switch is turned on before it's taught) records three takes of a short tune, each with Record and Stop. Two notes, low then high, works well. The three must be alike, or it asks to start again. Teaching it again replaces the old one.
+- **How a whistle is heard** (`voice/Whistle.kt`): no speech model. Each 30th of a second, the strongest pitch between 500 and 4,000 Hz, kept only when most of the sound is at that pitch (a whistle is one clear note; speech and noise aren't). A run of such moments, with breaks of up to a tenth of a second, is a whistle, from a fifth of a second to five seconds. Its tune is how the pitch moves, in notes, centred on its average pitch, so a little higher or lower still counts; timing is lined up before comparing, so a little faster or slower counts too.
+- **When it's yours** (`YourWhistle`): a whistle about as long as one of your takes (half to twice), whose tune is within a few notes of it on average. How far is allowed comes from how far apart your own three takes were, between 1 and 2.5 notes.
+- **Nothing is kept or sent.** Audio is only checked for the whistle, on the phone. Your whistle is kept as three tunes (numbers, not sound) in the app's settings.
+- **Light on battery:** each fifth of a second is measured first, and only sound louder than the room's own noise is looked at for a whistle (`SoundGate`). It lets go of the microphone during calls, on battery saver, below 15% (unless charging), and while Speak is listening.
 - **Android's limits:** a foreground service with a notification, and GrapheneOS's microphone dot, while it runs. It can only take the microphone while Anthemos is on screen, so after a restart a notification asks for one tap. Opening Speak from the background needs "Display over other apps", asked for when it's switched on; without it, hearing the phrase shows a "Tap to talk" notification.
-- **It says what it's doing** (since 2.35): under the switch, what it's doing now (listening, paused and why, another app has the microphone, stopped) and the last words it heard with how sure it was of each, so "it doesn't hear me" can be told apart from "it hears me as something else". It can't look on while hearing nothing: if Android hands it only zeros for 20 seconds (`SilenceWatch`: muted after being started again from the background, or the phone's microphone switch off) it stops and a notification asks for a tap; a Speak turn that never said it ended stops counting after two minutes; a crash stops the service instead of leaving its notification up.
+- **It says what it's doing** (since 2.35): under the switch, what it's doing now (listening, paused and why, another app has the microphone, stopped) and the last whistle it heard, yours or not and how many notes off, so "it doesn't hear me" can be told apart from "it hears me as something else". It can't look on while hearing nothing: if Android hands it only zeros for 20 seconds (`SilenceWatch`: muted after being started again from the background, or the phone's microphone switch off) it stops and a notification asks for a tap; a Speak turn that never said it ended stops counting after two minutes; a crash stops the service instead of leaving its notification up.
 
 ## Commands
 
@@ -256,7 +258,7 @@ Since 2.56 the app's id is `com.anthemos.app` (Tal, 2026-11-28: just Anthemos, n
 
 Anthemos speaking in your own voice, or later a Mate's (Tal, 2026-11-26). Settings, Anthemos, Your voice, once a pod is connected (`voice/OwnVoice.kt`, since 2.45).
 
-- **Recording:** you read 593 sentences aloud, about an hour, one at a time and at your own pace; it picks up where you left off. They are CMU ARCTIC's set A (`assets/voice/sentences.txt`), out-of-copyright sentences chosen to cover the sounds of English. Each recording is checked for silence, can be played back or redone, and is sealed into your pod under `anthemos/voice/v1/` like everything else (mono, 22,050 a second, about 160 MB for all). Recording live in the app, rather than uploading a file, is also what makes copying someone else's voice hard. Hey Poly lets go of the microphone meanwhile.
+- **Recording:** you read 593 sentences aloud, about an hour, one at a time and at your own pace; it picks up where you left off. They are CMU ARCTIC's set A (`assets/voice/sentences.txt`), out-of-copyright sentences chosen to cover the sounds of English. Each recording is checked for silence, can be played back or redone, and is sealed into your pod under `anthemos/voice/v1/` like everything else (mono, 22,050 a second, about 160 MB for all). Recording live in the app, rather than uploading a file, is also what makes copying someone else's voice hard. The whistle listener lets go of the microphone meanwhile.
 - **Making the voice (next):** the phone hands the recordings to the Anthemos server, which starts a DigitalOcean GPU droplet, trains a Piper voice from a base trained only on freely licensed recordings (so a voice can be sold), returns the voice and deletes the recordings and the droplet. Only the voice is kept, sealed in your pod.
 - **Speaking with it (next):** Anthemos runs the voice on the phone, offline.
 - **Later:** buying the use of a Mate's voice, the Mate earning from it.
@@ -439,6 +441,8 @@ needs nothing: music, the Clock, the weather.
 **2.56:** Just Anthemos: the app is `com.anthemos.app` and is installed fresh, then filled by Move from 2.55 (above, Moving to the new Anthemos).
 
 **2.57:** Moving into the new Anthemos finishes: 2.56 copied everything but not the locked settings, so it looked empty. A move that was handed over is put in place at the next start (above, Moving to the new Anthemos).
+
+**2.59:** Whistle to wake replaces Hey Poly: teach it your whistle in Settings, three times, and whistling it opens Speak (above, Whistle to wake). A Hey Poly switch left on waits until it's taught.
 
 **2.58:** Move reaches the new Anthemos: the handed-over file carries a type, and the new one's door for it didn't list one, so Android found nowhere to send it and the old app closed. It now takes any type.
 

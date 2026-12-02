@@ -7,7 +7,7 @@ import java.io.File
 
 /**
  * The Vosk speech model, loaded once and shared by Speak's [Listener] and
- * Hey Poly ([WakeService]), so the phone holds one copy in memory.
+ * Record's transcripts, so the phone holds one copy in memory.
  */
 object SpeechModel {
     @Volatile

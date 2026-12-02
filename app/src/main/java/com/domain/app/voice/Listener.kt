@@ -88,7 +88,7 @@ class Listener(private val context: Context) {
     fun shutdown() {
         cancel()
         worker.shutdown()
-        // The model is shared with Hey Poly (SpeechModel) and stays loaded.
+        // The model is shared (SpeechModel) and stays loaded.
         model = null
     }
 
@@ -110,7 +110,7 @@ class Listener(private val context: Context) {
         private val silent = Runnable { finish() }
 
         fun begin() {
-            // Hey Poly lets go of the microphone while this turn has it.
+            // The whistle listener lets go of the microphone while this turn has it.
             WakeService.appListening = true
             service.startListening(this, TIMEOUT_MS)
             main.postDelayed(silent, SILENT_MS)

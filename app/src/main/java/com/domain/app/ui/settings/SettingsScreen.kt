@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.domain.app.BuildConfig
-import com.domain.app.ui.settings.sections.HeyPolySetting
+import com.domain.app.ui.settings.sections.WhistleSetting
 import com.domain.app.ui.settings.sections.AssistantSetting
 import com.domain.app.ui.settings.sections.MoveSetting
 import com.domain.app.ui.settings.sections.OwnVoiceSetting
@@ -74,7 +74,7 @@ fun SettingsScreen(
         // WORKING FEATURES SECTION
         // ============================================
         
-        // Hey Poly and updates, moved here from Speak.
+        // Whistle to wake (Hey Poly until 2.59) and updates, moved here from Speak.
         item {
             SettingsSection(title = com.domain.app.ui.theme.Look.current.name) {
                 // In the old Anthemos, or in the new one if a move didn't finish (move/Move.kt).
@@ -83,7 +83,7 @@ fun SettingsScreen(
                     MoveSetting()
                     Divider(modifier = Modifier.padding(horizontal = 16.dp))
                 }
-                HeyPolySetting()
+                WhistleSetting()
                 Divider(modifier = Modifier.padding(horizontal = 16.dp))
                 AssistantSetting()
                 Divider(modifier = Modifier.padding(horizontal = 16.dp))

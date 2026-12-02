@@ -108,7 +108,7 @@ fun RecordPage(onClose: () -> Unit) {
         stopPlaying()
         message = null
         val f = saved.newFile()
-        WakeService.appListening = true // Hey Poly lets go of the microphone
+        WakeService.appListening = true // the whistle listener lets go of the microphone
         val r = (if (Build.VERSION.SDK_INT >= 31) MediaRecorder(context) else @Suppress("DEPRECATION") MediaRecorder()).apply {
             setAudioSource(MediaRecorder.AudioSource.MIC)
             setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)

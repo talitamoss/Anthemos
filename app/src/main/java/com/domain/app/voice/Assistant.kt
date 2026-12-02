@@ -54,7 +54,7 @@ class AssistantRecognition : RecognitionService() {
 }
 
 object Assistant {
-    /** Opens Speak listening, over the lock screen, as Hey Poly does. */
+    /** Opens Speak listening, over the lock screen, as your whistle does. */
     fun listen(context: Context): Intent =
         Intent(context, MainActivity::class.java)
             .setAction(WakeService.LISTEN)

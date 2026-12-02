@@ -26,19 +26,18 @@ import android.provider.Settings
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.domain.app.MainActivity
-import org.json.JSONObject
-import org.vosk.Recognizer
 import kotlin.math.sqrt
 
 /**
- * Hey Poly (docs/anthemos.md, "Hey Poly"): listens for one phrase, all
- * the time, and opens Speak listening when it hears it. Nothing is kept or
- * sent; audio is only checked for the phrase, on the phone.
+ * Whistle to wake (docs/anthemos.md, "Whistle to wake"; it listened for
+ * "Hey Poly" until 2.59): listens for your whistle, all the time, and
+ * opens Speak listening when it hears it. Nothing is kept or sent; audio
+ * is only checked for the whistle, on the phone ([WhistleHearer]).
  *
  * Kept light on battery:
  * - each fifth of a second of sound is measured first, and only something
- *   louder than the room's own noise goes to the recogniser;
- * - the recogniser knows only the phrase, nothing else;
+ *   louder than the room's own noise is looked at for a whistle;
+ * - that's a pitch, not speech: no speech model;
  * - the microphone is let go of during calls, on battery saver, below 15%,
  *   and while Speak is listening itself.
  *
@@ -66,7 +65,7 @@ class WakeService : Service() {
         }
         if (thread?.isAlive != true) {
             running = true
-            thread = Thread(::loop, "hey-poly").apply { start() }
+            thread = Thread(::loop, "whistle").apply { start() }
         }
         return START_STICKY
     }
@@ -82,12 +81,11 @@ class WakeService : Service() {
 
     private fun loop() {
         status = "Starting"
-        val model = runCatching { SpeechModel.get(this) }.getOrNull()
-        if (model == null) {
-            status = "Stopped: the speech model wouldn't load"
+        val whistle = YourWhistle.load(this)
+        if (whistle == null) {
+            status = "Stopped: teach it your whistle first"
             return stopSelf()
         }
-        val recognizer = Recognizer(model, RATE.toFloat(), WakePhrase.GRAMMAR).apply { setWords(true) }
         val gate = SoundGate()
         try {
             while (running) {
@@ -97,11 +95,11 @@ class WakeService : Service() {
                     Thread.sleep(PAUSE_CHECK_MS)
                     continue
                 }
-                when (listenUntilHeard(recognizer, gate)) {
+                when (listenUntilHeard(whistle, gate)) {
                     Outcome.Heard -> heard()
                     Outcome.Silenced -> {
                         status = "Stopped: Android gave it only silence"
-                        askForTap(this, "Tap to keep listening for Hey Poly", "Android stopped the microphone. If its switch is off, turn it on.")
+                        askForTap(this, "Tap to keep listening for your whistle", "Android stopped the microphone. If its switch is off, turn it on.")
                         running = false
                         stopSelf()
                     }
@@ -114,20 +112,18 @@ class WakeService : Service() {
             // Not a quiet stop behind a notification that says it's listening.
             status = "Stopped: ${e.javaClass.simpleName}. Open Anthemos to start it again."
             stopSelf()
-        } finally {
-            recognizer.close()
         }
     }
 
     private enum class Outcome { Heard, LetGo, Silenced }
 
     /**
-     * Opens the microphone and listens until the phrase is heard, until it
+     * Opens the microphone and listens until your whistle is heard, until it
      * should let go, or until Android has given only silence for a while.
      * The microphone is closed either way.
      */
     @SuppressLint("MissingPermission") // allowed() is checked before the service runs
-    private fun listenUntilHeard(recognizer: Recognizer, gate: SoundGate): Outcome {
+    private fun listenUntilHeard(whistle: YourWhistle, gate: SoundGate): Outcome {
         val size = maxOf(AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT), CHUNK * 2 * 4)
         val record = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, size)
         if (record.state != AudioRecord.STATE_INITIALIZED) {
@@ -140,9 +136,10 @@ class WakeService : Service() {
         var before: ShortArray? = null
         var checked = System.currentTimeMillis()
         val silence = SilenceWatch()
+        val hearer = WhistleHearer(RATE)
         try {
             record.startRecording()
-            status = "Listening for \"Hey Poly\""
+            status = "Listening for your whistle"
             while (running) {
                 val n = record.read(chunk, 0, CHUNK)
                 if (n <= 0) continue
@@ -155,15 +152,14 @@ class WakeService : Service() {
                 when (gate.take(chunk, n)) {
                     SoundGate.Quiet -> before = chunk.copyOf(n)
                     SoundGate.Start -> {
-                        // The start of "hey" may be in the chunk before the sound rose.
-                        before?.let { recognizer.acceptWaveForm(it, it.size) }
-                        if (feed(recognizer, chunk, n)) return Outcome.Heard
+                        // The whistle's start may be in the chunk before the sound rose.
+                        val tunes = before?.let { hearer.take(it, it.size) }.orEmpty() + hearer.take(chunk, n)
+                        if (tunes.any { mine(whistle, it) }) return Outcome.Heard
                     }
-                    SoundGate.Sound -> if (feed(recognizer, chunk, n)) return Outcome.Heard
+                    SoundGate.Sound -> if (hearer.take(chunk, n).any { mine(whistle, it) }) return Outcome.Heard
                     SoundGate.End -> {
-                        val heard = WakePhrase.heard(note(words(recognizer.finalResult)))
-                        recognizer.reset()
-                        if (heard) return Outcome.Heard
+                        val tune = hearer.end()
+                        if (tune != null && mine(whistle, tune)) return Outcome.Heard
                     }
                 }
             }
@@ -174,31 +170,15 @@ class WakeService : Service() {
         return Outcome.LetGo
     }
 
-    /**
-     * Only a finished stretch of speech counts, never a partial guess: the
-     * recogniser's partials often read "hey poly" mid-sentence and then
-     * change their mind, which is how it used to open by itself.
-     */
-    private fun feed(recognizer: Recognizer, chunk: ShortArray, n: Int): Boolean {
-        if (!recognizer.acceptWaveForm(chunk, n)) return false
-        if (!WakePhrase.heard(note(words(recognizer.result)))) return false
-        recognizer.reset()
-        return true
-    }
-
-    /** The words of a result, each with how sure the recogniser was. */
-    private fun words(json: String): List<Pair<String, Double>> = runCatching {
-        val list = JSONObject(json).optJSONArray("result") ?: return emptyList()
-        (0 until list.length()).map { i -> list.getJSONObject(i).let { it.optString("word") to it.optDouble("conf", 0.0) } }
-    }.getOrDefault(emptyList())
-
-    /** Keeps what was last heard, and how sure, for Settings: shows whether it hears at all. */
-    private fun note(words: List<Pair<String, Double>>): List<Pair<String, Double>> {
-        val said = words.filter { it.first != "[unk]" }
-        if (said.isNotEmpty()) {
-            lastHeard = said.joinToString(" ") { "${it.first} ${(it.second * 100).toInt()}%" }
+    /** Whether a whistle is yours; keeps how close it was, for Settings: shows whether it hears at all. */
+    private fun mine(whistle: YourWhistle, tune: Tune): Boolean {
+        val d = whistle.distance(tune)
+        lastHeard = when {
+            d == null -> "a whistle, much longer or shorter than yours"
+            d <= whistle.limit -> "your whistle (%.1f notes off, %.1f allowed)".format(d, whistle.limit)
+            else -> "a whistle, not yours (%.1f notes off, %.1f allowed)".format(d, whistle.limit)
         }
-        return words
+        return d != null && d <= whistle.limit
     }
 
     /** A short tone, then Speak opens listening (over the lock screen if need be). */
@@ -217,7 +197,7 @@ class WakeService : Service() {
             getSystemService(NotificationManager::class.java).notify(
                 HEARD_ID,
                 NotificationCompat.Builder(this, CHANNEL).setSmallIcon(android.R.drawable.ic_btn_speak_now)
-                    .setContentTitle("Heard Hey Poly").setContentText("Tap to talk")
+                    .setContentTitle("Heard your whistle").setContentText("Tap to talk")
                     .setContentIntent(tap).setAutoCancel(true).setPriority(NotificationCompat.PRIORITY_HIGH).build()
             )
             appListening = false
@@ -245,8 +225,8 @@ class WakeService : Service() {
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         return NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
-            .setContentTitle("Listening for Hey Poly")
-            .setContentText("Only for that phrase, on this phone")
+            .setContentTitle("Listening for your whistle")
+            .setContentText("Only for that, on this phone")
             .setOngoing(true)
             .setContentIntent(open)
             .setPriority(NotificationCompat.PRIORITY_MIN)
@@ -272,9 +252,10 @@ class WakeService : Service() {
         @Volatile private var listeningSince = 0L
 
         /**
-         * Speak is listening itself: Hey Poly lets go of the microphone. A
-         * turn that never said it ended (Anthemos closed mid-sentence) stops
-         * counting after [SPEAK_LIMIT_MS], so Hey Poly never waits for good.
+         * Speak (or anything else in Anthemos) is listening itself: the
+         * whistle listener lets go of the microphone. A turn that never said
+         * it ended (Anthemos closed mid-sentence) stops counting after
+         * [SPEAK_LIMIT_MS], so it never waits for good.
          */
         var appListening: Boolean
             get() = listeningSince != 0L && System.currentTimeMillis() - listeningSince < SPEAK_LIMIT_MS
@@ -284,18 +265,19 @@ class WakeService : Service() {
         @Volatile var status: String? = null
             private set
 
-        /** The last words it heard and how sure it was of each, for Settings. */
+        /** The last whistle it heard and how close it was to yours, for Settings. */
         @Volatile var lastHeard: String? = null
             private set
 
         private fun prefs(context: Context) = context.getSharedPreferences("anthemos_wake", Context.MODE_PRIVATE)
 
-        fun on(context: Context) = prefs(context).getBoolean("on", false)
+        /** On, and taught your whistle (Hey Poly's switch, left on, waits for that). */
+        fun on(context: Context) = prefs(context).getBoolean("on", false) && YourWhistle.load(context) != null
 
         fun allowed(context: Context) =
             ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
-        /** Turns Hey Poly on or off, and starts or stops it to match. */
+        /** Turns it on or off, and starts or stops it to match. */
         fun set(context: Context, on: Boolean) {
             prefs(context).edit().putBoolean("on", on).apply()
             refresh(context)
@@ -330,8 +312,8 @@ class WakeService : Service() {
         internal fun channel(context: Context) {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
             context.getSystemService(NotificationManager::class.java).createNotificationChannel(
-                NotificationChannel(CHANNEL, "Hey Poly", NotificationManager.IMPORTANCE_LOW).apply {
-                    description = "Shown while Anthemos listens for Hey Poly"
+                NotificationChannel(CHANNEL, "Whistle to wake", NotificationManager.IMPORTANCE_LOW).apply {
+                    description = "Shown while Anthemos listens for your whistle"
                 }
             )
         }
@@ -380,7 +362,7 @@ class SoundGate {
 class WakeOnBoot : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED || !WakeService.on(context)) return
-        WakeService.askForTap(context, "Tap to keep listening for Hey Poly", "Android needs a tap after a restart")
+        WakeService.askForTap(context, "Tap to keep listening for your whistle", "Android needs a tap after a restart")
     }
 }
 
@@ -407,46 +389,5 @@ class SilenceWatch(private val limitMs: Long = LIMIT_MS) {
 
     companion object {
         const val LIMIT_MS = 20_000L
-    }
-}
-
-/**
- * When Hey Poly counts as said (docs/anthemos.md, "Hey Poly"). The
- * recogniser only knows a few words, so it fits whatever it hears to the
- * nearest of them. To keep that from opening Speak:
- * - the words around the phrase are in its list too ([DECOYS]), so ordinary
- *   speech lands on them rather than on the phrase;
- * - the phrase must be all that was said, not part of a sentence;
- * - and the recogniser must be sure of "hey" ([MIN_CONF]) and fairly sure
- *   of the name ([NAME_CONF]). The name is shared between spellings that
- *   sound alike, so its sureness is split: Tal's "Hey Poly" came back as
- *   hey 100%, poly 38% against four spellings (2.35). The recogniser is
- *   given only two of them ([SPOKEN]); all four still count when heard.
- */
-object WakePhrase {
-    val PHRASES = listOf("hey poly", "hey polly", "hey pauly", "hey paulie")
-
-    /** The spellings the recogniser chooses between: one per sound, so they split less. */
-    private val SPOKEN = listOf("hey poly", "hey polly")
-
-    /** Sounds near the phrase, and common short things said, for speech to land on. */
-    private val DECOYS = listOf(
-        "hey", "hi", "hello", "okay", "oh", "yeah", "no", "the", "a", "and", "i", "it", "is", "so",
-        "pay", "play", "hay", "holy", "holly", "police", "policy", "pole", "pulley", "party",
-        "polo", "paul", "pearly", "hey paul", "hey babe", "hey buddy", "hey baby", "hey you"
-    )
-
-    val GRAMMAR = (SPOKEN + DECOYS + "[unk]").joinToString(",", "[", "]") { "\"$it\"" }
-
-    /** How sure of "hey" the recogniser must be, from 0 to 1. */
-    const val MIN_CONF = 0.8
-
-    /** How sure of the name: lower, since it's shared between alike spellings. */
-    const val NAME_CONF = 0.3
-
-    fun heard(words: List<Pair<String, Double>>): Boolean {
-        if (words.size != 2) return false
-        val said = words.joinToString(" ") { it.first }
-        return said in PHRASES && words[0].second >= MIN_CONF && words[1].second >= NAME_CONF
     }
 }
